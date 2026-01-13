@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基金交易成本对比</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="header">
+            <h1>📊 基金交易成本对比</h1>
+            <p class="subtitle">智能分析，科学决策</p>
+        </header>
+
+        <!-- 输入表单 -->
+        <section class="input-section">
+            <div class="card">
+                <h2>📝 输入分析参数</h2>
+                <form id="analysisForm" class="analysis-form">
+                    <div class="form-group">
+                        <label for="fund_codes">
+                            <span class="label-icon">💼</span>
+                            基金代码列表
+                        </label>
+                        <input
+                            type="text"
+                            id="fund_codes"
+                            name="fund_codes"
+                            placeholder="例如: 000001,110022,161725"
+                            required
+                            class="form-input"
+                        >
+                        <small class="form-hint">用逗号分隔多个基金代码，支持中英文逗号</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="purchase_amount">
+                                <span class="label-icon">💰</span>
+                                购入金额（万元）
+                            </label>
+                            <input
+                                type="number"
+                                id="purchase_amount"
+                                name="purchase_amount"
+                                placeholder="例如: 1"
+                                min="0.01"
+                                step="0.01"
+                                value="1"
+                                required
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="discount_rate">
+                                <span class="label-icon">🏷️</span>
+                                买入费用折扣
+                            </label>
+                            <input
+                                type="number"
+                                id="discount_rate"
+                                name="discount_rate"
+                                placeholder="1折输入0.1"
+                                min="0.01"
+                                max="1"
+                                step="0.01"
+                                value="0.1"
+                                required
+                                class="form-input"
+                            >
+                            <small class="form-hint">例如: 1折=0.1, 无折扣=1</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-text">开始分析</span>
+                        <span class="btn-loading" style="display: none;">分析中...</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 加载提示 -->
+        <div class="loading-container" id="loadingContainer" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">正在获取基金数据并计算成本...</p>
+        </div>
+
+        <!-- 错误提示 -->
+        <div class="error-container" id="errorContainer" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+
+        <!-- 分析结果 -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <!-- 基金概况 -->
+            <div class="card">
+                <h2>📋 基金概况汇总</h2>
+                <div id="summaryTable"></div>
+            </div>
+
+            <!-- 成本优势分析 -->
+            <div class="card" id="costAdvantageCard">
+                <h2>📈 成本优势分析</h2>
+                <div id="costAdvantage"></div>
+            </div>
+
+            <!-- 交易成本对比图表 -->
+            <div class="card">
+                <h2>📊 交易成本对比图表</h2>
+                <div id="comparisonChart" class="chart-container"></div>
+            </div>
+
+            <!-- 最优选择分析 -->
+            <div class="card">
+                <h2>🏆 各持有期最优选择</h2>
+                <div id="optimalTable"></div>
+            </div>
+
+            <!-- 操作提示 -->
+            <div class="card info-card">
+                <p class="info-text">
+                    💡 <strong>提示：</strong>您可以点击图表中的图例来显示/隐藏特定基金的成本曲线，
+                    使用鼠标滚轮或拖拽来缩放和平移图表。
+                </p>
+            </div>
+        </section>
+
+        <!-- 免责声明 -->
+        <section class="disclaimer-section">
+            <div class="disclaimer-card">
+                <h3>⚠️ 免责声明</h3>
+                <div class="disclaimer-content">
+                    <p>本工具提供的计算结果仅供参考，不构成任何形式的投资建议或法律依据。</p>
+                    <p>费率数据及计算规则可能随市场或政策调整，具体信息请以各基金管理人发布的正式法律文件及官方公告为准。</p>
+                    <p class="disclaimer-warning">投资有风险，决策需谨慎。开发者不对因使用本工具或其包含的信息而导致的任何直接或间接投资损失承担法律责任。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2025 基金交易成本对比 | 数据来源: akshare</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
